@@ -1,0 +1,17 @@
+int        keyword
+main       identifier
+int        keyword
+a          identifier
+b          identifier
+float      keyword
+avg        identifier
+if         keyword
+a          identifier
+b          identifier
+avg        identifier
+a          identifier
+b          identifier
+return     keyword
+
+Number of keywords = 5
+Number of identifiers = 9

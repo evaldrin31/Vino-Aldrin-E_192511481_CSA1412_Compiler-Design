@@ -1,0 +1,28 @@
+LEXEME       TOKEN TYPE
+int          Keyword
+main         Identifier
+(            Special symbol
+)            Special symbol
+{            Special symbol
+int          Keyword
+a            Identifier
+=            Operator
+10           Constant
+,            Special symbol
+b            Identifier
+=            Operator
+20           Constant
+;            Special symbol
+int          Keyword
+sum          Identifier
+=            Operator
+a            Identifier
++            Operator
+b            Identifier
+;            Special symbol
+return       Keyword
+sum          Identifier
+;            Special symbol
+}            Special symbol
+
+Total number of tokens = 25
