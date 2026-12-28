@@ -33,3 +33,18 @@ dronelex -speed
 | `sample.txt` | 23 | 0 |
 | `depots.txt` | 55 | 0 |
 | `errors.txt` | 52 | 8 |
+## Output on my laptop
+![compile](screenshots/compile.png)
+### sample.txt
+![sample 1](screenshots/sample-1.png)
+![sample 2](screenshots/sample-2.png)
+### depots.txt
+![depots 1](screenshots/depots-1.png)
+![depots 2](screenshots/depots-2.png)
+![depots 3](screenshots/depots-3.png)
+### errors.txt
+![errors 1](screenshots/errors-1.png)
+![errors 2](screenshots/errors-2.png)
+![errors 3](screenshots/errors-3.png)
+### Large files
+![speed](screenshots/speed-1.png)

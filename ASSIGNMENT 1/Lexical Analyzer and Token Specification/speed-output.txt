@@ -1,0 +1,7 @@
+DroneScript lexical analyzer - Vino Aldrin E, 192511481
+
+Missions    Tokens      Time (ms)   Errors
+100         2300        0           0
+1000        23000       1           0
+10000       230000      9           0
+100000      2300000     90          0
