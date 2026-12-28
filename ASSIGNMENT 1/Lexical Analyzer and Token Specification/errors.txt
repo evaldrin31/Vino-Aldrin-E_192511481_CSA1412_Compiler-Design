@@ -1,0 +1,7 @@
+# every kind of lexical error, and names that look like keywords
+MISSION a1 IF battery >= 40 @ wind < 25 THEN LAND ;
+MISSION a2 IF time <= 25:70 THEN RETURN ;
+MISSION a3 IF wind < 12. THEN GOTO 13.08.27 80.27 ;
+MISSION 4run IF battery = 40 THEN LAND ;
+MISSION a5 IF time >= 7:30 THEN LOG "Return to depot ;
+MISSION MISSION2 IF Battery > 15 THEN land ;

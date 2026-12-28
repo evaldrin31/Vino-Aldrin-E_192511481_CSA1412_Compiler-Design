@@ -1,0 +1,5 @@
+# missions of three depots
+MISSION chennai_blood IF battery >= 60 AND wind < 20 THEN GOTO 13.0827 80.2707 ALT 100 LOG "Blood samples" ;
+MISSION madurai_7 IF time >= 06:00 AND time <= 21:45 THEN   // day flight
+    GOTO 9.9252 78.1198 ALT 80 LAND ;
+MISSION kovai_test IF wind != 0 OR battery == 100 THEN GOTO -11.0168 -76.9558 LOG "" RETURN ;

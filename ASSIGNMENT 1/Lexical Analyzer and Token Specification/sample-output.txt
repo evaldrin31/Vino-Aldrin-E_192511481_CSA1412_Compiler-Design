@@ -1,0 +1,45 @@
+DroneScript lexical analyzer - Vino Aldrin E, 192511481
+
+No. Line Col  Token       Lexeme                      Attribute
+1   1    1    KEYWORD     MISSION                     -
+2   1    9    IDENTIFIER  med_run                     symbol table entry 1
+3   1    17   KEYWORD     IF                          -
+4   1    20   IDENTIFIER  battery                     symbol table entry 2
+5   1    28   RELOP       >=                          GE
+6   1    31   INTEGER     40                          value 40
+7   1    34   KEYWORD     AND                         -
+8   1    38   IDENTIFIER  wind                        symbol table entry 3
+9   1    43   RELOP       <                           LT
+10  1    45   INTEGER     25                          value 25
+11  1    48   KEYWORD     AND                         -
+12  1    52   IDENTIFIER  time                        symbol table entry 4
+13  1    57   RELOP       <=                          LE
+14  1    60   TIME        18:30                       1110 minutes
+15  1    66   KEYWORD     THEN                        -
+16  1    71   KEYWORD     GOTO                        -
+17  1    76   DECIMAL     13.0827                     value 13.0827
+18  1    84   DECIMAL     80.2707                     value 80.2707
+19  1    92   KEYWORD     ALT                         -
+20  1    96   INTEGER     120                         value 120
+21  1    100  KEYWORD     LOG                         -
+22  1    104  STRING      "Deliver medicine"          16 characters
+23  1    123  SEMICOLON   ;                           -
+
+SYMBOL TABLE
+Entry  Name            First line  Uses
+1      med_run         1           1
+2      battery         1           1
+3      wind            1           1
+4      time            1           1
+
+SUMMARY
+KEYWORD       8  ********
+IDENTIFIER    4  ****
+INTEGER       3  ***
+DECIMAL       2  **
+TIME          1  *
+STRING        1  *
+RELOP         3  ***
+SEMICOLON     1  *
+23 tokens, 0 comments removed, 0 lexical errors
+File accepted by the lexical analyzer

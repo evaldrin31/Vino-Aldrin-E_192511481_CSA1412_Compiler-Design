@@ -1,0 +1,79 @@
+DroneScript lexical analyzer - Vino Aldrin E, 192511481
+
+No. Line Col  Token       Lexeme                      Attribute
+1   2    1    KEYWORD     MISSION                     -
+2   2    9    IDENTIFIER  chennai_blood               symbol table entry 1
+3   2    23   KEYWORD     IF                          -
+4   2    26   IDENTIFIER  battery                     symbol table entry 2
+5   2    34   RELOP       >=                          GE
+6   2    37   INTEGER     60                          value 60
+7   2    40   KEYWORD     AND                         -
+8   2    44   IDENTIFIER  wind                        symbol table entry 3
+9   2    49   RELOP       <                           LT
+10  2    51   INTEGER     20                          value 20
+11  2    54   KEYWORD     THEN                        -
+12  2    59   KEYWORD     GOTO                        -
+13  2    64   DECIMAL     13.0827                     value 13.0827
+14  2    72   DECIMAL     80.2707                     value 80.2707
+15  2    80   KEYWORD     ALT                         -
+16  2    84   INTEGER     100                         value 100
+17  2    88   KEYWORD     LOG                         -
+18  2    92   STRING      "Blood samples"             13 characters
+19  2    108  SEMICOLON   ;                           -
+20  3    1    KEYWORD     MISSION                     -
+21  3    9    IDENTIFIER  madurai_7                   symbol table entry 4
+22  3    19   KEYWORD     IF                          -
+23  3    22   IDENTIFIER  time                        symbol table entry 5
+24  3    27   RELOP       >=                          GE
+25  3    30   TIME        06:00                       360 minutes
+26  3    36   KEYWORD     AND                         -
+27  3    40   IDENTIFIER  time                        symbol table entry 5
+28  3    45   RELOP       <=                          LE
+29  3    48   TIME        21:45                       1305 minutes
+30  3    54   KEYWORD     THEN                        -
+31  4    5    KEYWORD     GOTO                        -
+32  4    10   DECIMAL     9.9252                      value 9.9252
+33  4    17   DECIMAL     78.1198                     value 78.1198
+34  4    25   KEYWORD     ALT                         -
+35  4    29   INTEGER     80                          value 80
+36  4    32   KEYWORD     LAND                        -
+37  4    37   SEMICOLON   ;                           -
+38  5    1    KEYWORD     MISSION                     -
+39  5    9    IDENTIFIER  kovai_test                  symbol table entry 6
+40  5    20   KEYWORD     IF                          -
+41  5    23   IDENTIFIER  wind                        symbol table entry 3
+42  5    28   RELOP       !=                          NE
+43  5    31   INTEGER     0                           value 0
+44  5    33   KEYWORD     OR                          -
+45  5    36   IDENTIFIER  battery                     symbol table entry 2
+46  5    44   RELOP       ==                          EQ
+47  5    47   INTEGER     100                         value 100
+48  5    51   KEYWORD     THEN                        -
+49  5    56   KEYWORD     GOTO                        -
+50  5    61   DECIMAL     -11.0168                    value -11.0168
+51  5    70   DECIMAL     -76.9558                    value -76.9558
+52  5    79   KEYWORD     LOG                         -
+53  5    83   STRING      ""                          0 characters
+54  5    86   KEYWORD     RETURN                      -
+55  5    93   SEMICOLON   ;                           -
+
+SYMBOL TABLE
+Entry  Name            First line  Uses
+1      chennai_blood   2           1
+2      battery         2           2
+3      wind            2           2
+4      madurai_7       3           1
+5      time            3           2
+6      kovai_test      5           1
+
+SUMMARY
+KEYWORD      21  *********************
+IDENTIFIER    9  *********
+INTEGER       6  ******
+DECIMAL       6  ******
+TIME          2  **
+STRING        2  **
+RELOP         6  ******
+SEMICOLON     3  ***
+55 tokens, 2 comments removed, 0 lexical errors
+File accepted by the lexical analyzer

@@ -1,0 +1,88 @@
+DroneScript lexical analyzer - Vino Aldrin E, 192511481
+
+No. Line Col  Token       Lexeme                      Attribute
+1   2    1    KEYWORD     MISSION                     -
+2   2    9    IDENTIFIER  a1                          symbol table entry 1
+3   2    12   KEYWORD     IF                          -
+4   2    15   IDENTIFIER  battery                     symbol table entry 2
+5   2    23   RELOP       >=                          GE
+6   2    26   INTEGER     40                          value 40
+*** Line 2, column 29: lexical error, unknown symbol: @
+7   2    31   IDENTIFIER  wind                        symbol table entry 3
+8   2    36   RELOP       <                           LT
+9   2    38   INTEGER     25                          value 25
+10  2    41   KEYWORD     THEN                        -
+11  2    46   KEYWORD     LAND                        -
+12  2    51   SEMICOLON   ;                           -
+13  3    1    KEYWORD     MISSION                     -
+14  3    9    IDENTIFIER  a2                          symbol table entry 4
+15  3    12   KEYWORD     IF                          -
+16  3    15   IDENTIFIER  time                        symbol table entry 5
+17  3    20   RELOP       <=                          LE
+*** Line 3, column 23: lexical error, wrong time, HH:MM from 00:00 to 23:59 is needed: 25:70
+18  3    29   KEYWORD     THEN                        -
+19  3    34   KEYWORD     RETURN                      -
+20  3    41   SEMICOLON   ;                           -
+21  4    1    KEYWORD     MISSION                     -
+22  4    9    IDENTIFIER  a3                          symbol table entry 6
+23  4    12   KEYWORD     IF                          -
+24  4    15   IDENTIFIER  wind                        symbol table entry 3
+25  4    20   RELOP       <                           LT
+*** Line 4, column 22: lexical error, wrong decimal number: 12.
+26  4    26   KEYWORD     THEN                        -
+27  4    31   KEYWORD     GOTO                        -
+*** Line 4, column 36: lexical error, wrong decimal number: 13.08.27
+28  4    45   DECIMAL     80.27                       value 80.2700
+29  4    51   SEMICOLON   ;                           -
+30  5    1    KEYWORD     MISSION                     -
+*** Line 5, column 9: lexical error, a name cannot start with a digit: 4run
+31  5    14   KEYWORD     IF                          -
+32  5    17   IDENTIFIER  battery                     symbol table entry 2
+*** Line 5, column 25: lexical error, incomplete operator, use == or !=: =
+33  5    27   INTEGER     40                          value 40
+34  5    30   KEYWORD     THEN                        -
+35  5    35   KEYWORD     LAND                        -
+36  5    40   SEMICOLON   ;                           -
+37  6    1    KEYWORD     MISSION                     -
+38  6    9    IDENTIFIER  a5                          symbol table entry 7
+39  6    12   KEYWORD     IF                          -
+40  6    15   IDENTIFIER  time                        symbol table entry 5
+41  6    20   RELOP       >=                          GE
+*** Line 6, column 23: lexical error, wrong time, HH:MM from 00:00 to 23:59 is needed: 7:30
+42  6    28   KEYWORD     THEN                        -
+43  6    33   KEYWORD     LOG                         -
+*** Line 6, column 37: lexical error, message is not closed: "Return to depot ;
+44  7    1    KEYWORD     MISSION                     -
+45  7    9    IDENTIFIER  MISSION2                    symbol table entry 8
+46  7    18   KEYWORD     IF                          -
+47  7    21   IDENTIFIER  Battery                     symbol table entry 9
+48  7    29   RELOP       >                           GT
+49  7    31   INTEGER     15                          value 15
+50  7    34   KEYWORD     THEN                        -
+51  7    39   IDENTIFIER  land                        symbol table entry 10
+52  7    44   SEMICOLON   ;                           -
+
+SYMBOL TABLE
+Entry  Name            First line  Uses
+1      a1              2           1
+2      battery         2           2
+3      wind            2           2
+4      a2              3           1
+5      time            3           2
+6      a3              4           1
+7      a5              6           1
+8      MISSION2        7           1
+9      Battery         7           1
+10     land            7           1
+
+SUMMARY
+KEYWORD      23  ***********************
+IDENTIFIER   13  *************
+INTEGER       4  ****
+DECIMAL       1  *
+TIME          0  
+STRING        0  
+RELOP         6  ******
+SEMICOLON     5  *****
+52 tokens, 1 comments removed, 8 lexical errors
+File rejected by the lexical analyzer
