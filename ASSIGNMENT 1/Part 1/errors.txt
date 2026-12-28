@@ -1,0 +1,6 @@
+# four wrong missions and one correct mission
+MISSION blood_run IF battery >= 40 @ wind < 25 THEN LAND ;
+MISSION parcel_run IF battery >= 40 AND time <= 25:70 THEN RETURN ;
+MISSION madurai_run IF battery >= 40 GOTO 9.9252 78.1198 ;
+MISSION high_run IF battery >= 40 AND speed < 10 THEN ALT 500 ;
+MISSION kovai_run IF battery < 20 OR wind > 30 THEN LOG "Return to depot" RETURN ;  // correct
