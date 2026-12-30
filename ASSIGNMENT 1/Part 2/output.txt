@@ -1,0 +1,154 @@
+﻿31-12-2026 00:45, C:\Program Files (x86)\GnuWin32\bin\flex.exe version 2.5.4, gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 14.2.0
+> flex dronetok.l
+> gcc -O2 lex.yy.c -o dronetok
+> dir /b *.l *.c *.exe
+dronetok.l
+wrongorder.l
+buffer.c
+lex.yy.c
+dronetok.exe
+> flex -owrong.c wrongorder.l
+"wrongorder.l", line 9: warning, rule cannot be matched
+> gcc wrong.c -o wrongorder
+> type sample.txt
+# Chennai depot, 30-12-2026
+MISSION med_run IF battery >= 40 AND wind < 25 AND time <= 18:30
+THEN GOTO 13.0827 80.2707 ALT 120 LOG "Deliver medicine" ;   // hospital
+> dronetok sample.txt
+ No.  Line  Token       Lexeme                Attribute
+   1     2  KEYWORD     MISSION               -
+   2     2  IDENTIFIER  med_run               entry 1
+   3     2  KEYWORD     IF                    -
+   4     2  IDENTIFIER  battery               entry 2
+   5     2  RELOP       >=                    GE
+   6     2  INTEGER     40                    40
+   7     2  KEYWORD     AND                   -
+   8     2  IDENTIFIER  wind                  entry 3
+   9     2  RELOP       <                     LT
+  10     2  INTEGER     25                    25
+  11     2  KEYWORD     AND                   -
+  12     2  IDENTIFIER  time                  entry 4
+  13     2  RELOP       <=                    LE
+  14     2  TIME        18:30                 1110 minutes
+  15     3  KEYWORD     THEN                  -
+  16     3  KEYWORD     GOTO                  -
+  17     3  DECIMAL     13.0827               13.0827
+  18     3  DECIMAL     80.2707               80.2707
+  19     3  KEYWORD     ALT                   -
+  20     3  INTEGER     120                   120
+  21     3  KEYWORD     LOG                   -
+  22     3  STRING      "Deliver medicine"    16 characters
+  23     3  SEMICOLON   ;                     -
+
+Symbol table
+   1  med_run      first line 2, used 1 times
+   2  battery      first line 2, used 1 times
+   3  wind         first line 2, used 1 times
+   4  time         first line 2, used 1 times
+
+23 tokens, 2 comments removed, 0 errors, last line 4
+> type faulty.txt
+time <= 25:61
+LOG "Battery low ;
+battery >= 40 $ wind < 25
+> dronetok faulty.txt
+ No.  Line  Token       Lexeme                Attribute
+   1     1  IDENTIFIER  time                  entry 1
+   2     1  RELOP       <=                    LE
+  *** line 1: 25:61 is not a time from 00:00 to 23:59
+   3     1  TIME        25:61                 no value (recovery)
+   4     2  KEYWORD     LOG                   -
+  *** line 2: message is not closed: "Battery low ;
+   5     2  STRING      "Battery low          closed here (recovery)
+   6     2  SEMICOLON   ;                     -
+   7     3  IDENTIFIER  battery               entry 2
+   8     3  RELOP       >=                    GE
+   9     3  INTEGER     40                    40
+  *** line 3: unknown character $, skipped
+  10     3  IDENTIFIER  wind                  entry 3
+  11     3  RELOP       <                     LT
+  12     3  INTEGER     25                    25
+
+Symbol table
+   1  time         first line 1, used 1 times
+   2  battery      first line 3, used 1 times
+   3  wind         first line 3, used 1 times
+
+12 tokens, 0 comments removed, 3 errors, last line 4
+> type comments.txt
+LOG "Pad #7 // north" ; # a comment
+// only a comment
+
+ALT 90 ;
+> dronetok comments.txt
+ No.  Line  Token       Lexeme                Attribute
+   1     1  KEYWORD     LOG                   -
+   2     1  STRING      "Pad #7 // north"     15 characters
+   3     1  SEMICOLON   ;                     -
+   4     4  KEYWORD     ALT                   -
+   5     4  INTEGER     90                    90
+   6     4  SEMICOLON   ;                     -
+
+Symbol table
+
+6 tokens, 2 comments removed, 0 errors, last line 5
+> dronetok -time
+TIME      177155 texts tested, 1440 accepted, first 00:00, last 23:59
+  00:00  accepted
+  09:59  accepted
+  18:30  accepted
+  19:60  rejected
+  23:59  accepted
+  24:00  rejected
+  7:30   rejected
+  25:61  rejected
+> dronetok -alt
+ALTITUDE   11110 texts tested,  121 accepted, first 0, last 120
+  0      accepted
+  9      accepted
+  99     accepted
+  119    accepted
+  120    accepted
+  121    rejected
+  130    rejected
+  007    rejected
+Only the altitude rule, without INTEGER, on the text 130:  ALTITUDE "13"  ALTITUDE "0"
+> type words.txt
+GOTO goto GOTO1 LAND LANDING OR ORDER med_run
+> dronetok words.txt
+ No.  Line  Token       Lexeme                Attribute
+   1     1  KEYWORD     GOTO                  -
+   2     1  IDENTIFIER  goto                  entry 1
+   3     1  IDENTIFIER  GOTO1                 entry 2
+   4     1  KEYWORD     LAND                  -
+   5     1  IDENTIFIER  LANDING               entry 3
+   6     1  KEYWORD     OR                    -
+   7     1  IDENTIFIER  ORDER                 entry 4
+   8     1  IDENTIFIER  med_run               entry 5
+
+Symbol table
+   1  goto         first line 1, used 1 times
+   2  GOTO1        first line 1, used 1 times
+   3  LANDING      first line 1, used 1 times
+   4  ORDER        first line 1, used 1 times
+   5  med_run      first line 1, used 1 times
+
+8 tokens, 0 comments removed, 0 errors, last line 2
+> echo wrong order of the rules:
+wrong order of the rules:
+> wrongorder.exe < words.txt
+GOTO      IDENTIFIER
+goto      IDENTIFIER
+GOTO1     IDENTIFIER
+LAND      IDENTIFIER
+LANDING   IDENTIFIER
+OR        IDENTIFIER
+ORDER     IDENTIFIER
+med_run   IDENTIFIER
+> gcc -O2 buffer.c -o buffer
+> buffer
+Missions  Characters   Loads    Without sentinel  With sentinel  Tests per character
+100       11992        3        23985             11998          2.0001 and 1.0005
+1000      120893       30       241787            120953         2.0000 and 1.0005
+10000     1218894      298      2437789           1219490        2.0000 and 1.0005
+100000    12288895     3001     24577791          12294897       2.0000 and 1.0005

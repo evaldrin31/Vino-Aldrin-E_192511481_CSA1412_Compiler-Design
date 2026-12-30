@@ -1,0 +1,4 @@
+LOG "Pad #7 // north" ; # a comment
+// only a comment
+
+ALT 90 ;

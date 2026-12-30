@@ -6,6 +6,7 @@ Slot B, SIMATS School of Engineering, Chennai
 | Work | Folder |
 |---|---|
 | Assignment 1 (CO1), Part 1 | [ASSIGNMENT 1/Part 1](ASSIGNMENT%201/Part%201) |
+| Assignment 1 (CO1), Part 2 | [ASSIGNMENT 1/Part 2](ASSIGNMENT%201/Part%202) |
 | Lab experiment 3: valid or invalid identifier | [LAB PROGRAMS/Expt - 03](LAB%20PROGRAMS/Expt%20-%2003%20Valid%20or%20Invalid%20Identifier) |
 | Lab experiment 4: count operators | [LAB PROGRAMS/Expt - 04](LAB%20PROGRAMS/Expt%20-%2004%20Count%20Operators) |
 | Lab experiment 5: count integer and floating-point constants | [LAB PROGRAMS/Expt - 05](LAB%20PROGRAMS/Expt%20-%2005%20Count%20Constants) |
